@@ -1,0 +1,129 @@
+/* c01 — screens, buttons, the guide bird, the voice orb */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: #cfeeff;
+  touch-action: none; -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+#stage { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; }
+
+/* ---------- logo */
+.logo-text, .logo-shadow {
+  font-family: "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", "Varela Round", "Nunito", system-ui, sans-serif;
+  font-weight: 900; font-size: 190px; letter-spacing: 4px;
+}
+.logo-text { stroke: #3f2d2a; stroke-width: 10; paint-order: stroke; stroke-linejoin: round; }
+.logo-shadow { fill: #3f2d2a; transform: translate(6px, 10px); }
+.logo-in { animation: logoBob 3s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes logoBob { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(-6px); } }
+
+/* ---------- buttons */
+.btn-in { transform-origin: 50% 50%; }
+.btn-in.press { animation: press .25s ease-out; }
+@keyframes press { 0% { transform: scale(1); } 40% { transform: scale(.86); } 100% { transform: scale(1); } }
+.btn-in.pulse, .pulse-btn .btn-in { animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.gear { cursor: pointer; }
+
+/* ---------- guide bird */
+.bird .b-blink { opacity: 0; animation: bBlink 4.2s infinite; }
+.bird .b-eyes { animation: bEyes 4.2s infinite; }
+@keyframes bEyes { 0%, 94%, 100% { opacity: 1; } 96% { opacity: 0; } }
+@keyframes bBlink { 0%, 94%, 100% { opacity: 0; } 96% { opacity: 1; } }
+.bird .b-body { transform-origin: 50% 100%; }
+.bird .b-head { transform-origin: 50% 90%; transition: transform .3s; }
+.bird .b-wingL, .bird .b-wingR { transition: transform .3s; }
+.bird.idle .b-body { animation: bIdle 2.4s ease-in-out infinite; }
+@keyframes bIdle { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, .97); } }
+.bird.talk .b-body { animation: bTalk .45s ease-in-out infinite; }
+@keyframes bTalk { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.bird.talk .b-wingR { transform: rotate(-18deg); }
+.bird.listen .b-head { transform: rotate(-14deg); }
+.bird.listen .b-wingL { transform: rotate(62deg); }
+.bird.listen .b-body { animation: bIdle 1.2s ease-in-out infinite; }
+.bird.cheer .b-body { animation: bCheer .55s ease-in-out infinite; }
+@keyframes bCheer { 0%, 100% { transform: translateY(0) scale(1.03, .97); } 45% { transform: translateY(-34px) scale(.97, 1.04); } }
+.bird.cheer .b-wingL { animation: wingL .18s ease-in-out infinite alternate; }
+.bird.cheer .b-wingR { animation: wingR .18s ease-in-out infinite alternate; }
+@keyframes wingL { from { transform: rotate(0); } to { transform: rotate(40deg); } }
+@keyframes wingR { from { transform: rotate(0); } to { transform: rotate(-40deg); } }
+.bird.hop .b-body { animation: bHop 1.8s ease-in-out infinite; }
+@keyframes bHop { 0%, 55%, 100% { transform: translateY(0) scale(1, 1); } 20% { transform: translateY(-22px) scale(.97, 1.03); } 40% { transform: translateY(0) scale(1.04, .96); } }
+.b-beakL { transition: transform .05s linear; }
+
+/* ---------- map */
+.node { cursor: pointer; }
+.node-in { transform-origin: 50% 50%; }
+.node-in.here { animation: here 1.5s ease-in-out infinite; }
+@keyframes here { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.node-in.shake { animation: shake .45s ease-in-out; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-12px); } 40% { transform: translateX(12px); } 60% { transform: translateX(-8px); } 80% { transform: translateX(8px); } }
+.drift { animation: drift 24s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+
+/* ---------- scene */
+.sitem { cursor: pointer; }
+.wig { transform-origin: 50% 100%; }
+.wig.suggest { animation: suggest 1.8s ease-in-out infinite; }
+@keyframes suggest { 0%, 64%, 100% { transform: scale(1) rotate(0); } 74% { transform: scale(1.07) rotate(-4deg); } 86% { transform: scale(1.07) rotate(4deg); } }
+.wig.party { animation: party .7s ease-in-out infinite; }
+@keyframes party { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-16px) scale(1.05); } }
+.slot path { fill: #ffffff; fill-opacity: .8; }
+.slot.full path { fill: #ffd93b; fill-opacity: 1; }
+.slot { transform-origin: 50% 50%; }
+.popin { animation: popin .5s cubic-bezier(.3, 1.7, .5, 1); }
+@keyframes popin { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+.hand { pointer-events: none; transition: opacity .4s; }
+.hand-in { animation: handTap 1s ease-in-out infinite; }
+@keyframes handTap { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-14px, 12px); } }
+
+.scene.depart .train-move, .scene.depart .items-layer { animation: depart 7s ease-in-out forwards; }
+@keyframes depart { 0% { transform: translateX(0); } 8% { transform: translateX(-24px); } 48% { transform: translateX(1750px); }
+  49% { transform: translateX(-1750px); } 92% { transform: translateX(12px); } 100% { transform: translateX(0); } }
+.b-crown { animation: crown 2s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes crown { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+/* ---------- card */
+.badge { transform-origin: 50% 50%; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.badge .glow { opacity: 0; transition: opacity .25s; }
+.badge.hl { transform: scale(1.15); }
+.badge.hl .glow { opacity: 1; }
+.pic { transform-origin: 50% 60%; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.pic.hl { transform: scale(1.08); }
+.pic.nudge { animation: nudge .5s ease-in-out 2; }
+@keyframes nudge { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg) scale(1.04); } 75% { transform: rotate(5deg) scale(1.04); } }
+.drop { transform-origin: 50% 70%; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.drop.hl { transform: scale(1.28); }
+
+.orb { transform-origin: 50% 50%; cursor: pointer; }
+.orb .orb-bg { fill: #ece6f4; stroke: #3f2d2a; stroke-width: 6; transition: fill .3s; }
+.orb .ring { fill: none; stroke: #ff8cc6; stroke-width: 9; visibility: hidden; }
+.orb .ring.r2 { stroke: #ffd93b; stroke-width: 6; opacity: .45; }
+.orb.on .ring, .orb.echo .ring { visibility: visible; }
+.orb.on .orb-bg { fill: #ffffff; }
+.orb.on { animation: orbOn 1.3s ease-in-out infinite; }
+@keyframes orbOn { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.orb.echo .orb-bg { fill: #fff3b0; }
+.orb .orb-hand { opacity: 0; pointer-events: none; transition: opacity .4s; }
+.orb.hold .orb-hand { opacity: 1; }
+.orb-hand-in { animation: handTap 1s ease-in-out infinite; }
+
+.medal { transform-origin: 50% 0%; animation: medal 2.4s ease-in-out infinite; }
+@keyframes medal { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+/* ---------- parent panel (for grown-ups: plain Japanese text) */
+#panel {
+  position: fixed; inset: 0; background: rgba(30, 24, 48, .55); display: flex; align-items: center; justify-content: center;
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", system-ui, sans-serif; color: #3f2d2a; z-index: 10;
+}
+#panel[hidden] { display: none; }
+#panel .box { background: #fffdf6; border: 5px solid #3f2d2a; border-radius: 28px; padding: 22px 28px; width: min(640px, 92vw); max-height: 92vh; overflow: auto; touch-action: pan-y; }
+#panel h2 { margin: 0 0 12px; font-size: 22px; }
+#panel .row { display: flex; align-items: center; gap: 10px; margin: 12px 0; flex-wrap: wrap; }
+#panel .row > span { min-width: 200px; font-size: 17px; }
+#panel button { font: inherit; font-size: 16px; padding: 10px 18px; border-radius: 16px; border: 3px solid #3f2d2a; background: #fff; color: #3f2d2a; }
+#panel button.on { background: #ffd93b; }
+#panel button.warn { background: #ffe0e0; }
+#panel p { font-size: 13px; line-height: 1.6; margin: 8px 0; color: #5b4a44; }
+#panel .micstate { font-weight: bold; }
