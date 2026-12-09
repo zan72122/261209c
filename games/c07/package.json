@@ -1,0 +1,13 @@
+{
+  "name": "c07-magnet-car-town",
+  "private": true,
+  "version": "1.0.0",
+  "description": "磁石カーとにょきにょきタウン（ビルド用。遊ぶだけなら index.html を開けばよい）",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=iife --minify --target=es2019 --legal-comments=none --outfile=game.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}
