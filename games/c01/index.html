@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#cfeeff">
+<title>Say It! こえで いろぬり</title>
+<link rel="stylesheet" href="css/art.css">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+  <g id="world"></g>
+  <g id="fxlayer" pointer-events="none"></g>
+</svg>
+
+<div id="panel" hidden>
+  <div class="box">
+    <h2>おとなの せってい</h2>
+    <div class="row"><span>マイク</span>
+      <button data-k="mic" data-v="true">使う（声で色がぬれる）</button>
+      <button data-k="mic" data-v="false">使わない（丸いボタンを長押し）</button>
+    </div>
+    <p class="micstate"></p>
+    <div class="row"><span>言ったあと、自分の声を聞きかえす</span>
+      <button data-k="echo" data-v="true">する</button>
+      <button data-k="echo" data-v="false">しない</button>
+    </div>
+    <div class="row"><span>場面</span>
+      <button data-k="all" data-v="true">ぜんぶ ひらく</button>
+      <button data-k="all" data-v="false">順番に ひらく</button>
+    </div>
+    <div class="row"><span>進み具合</span>
+      <button data-act="reset" class="warn">リセット</button>
+    </div>
+    <p>遊び方：絵をタッチ → 鳥が英語の文（または文の始まり）を言う → 子どもが文ぜんぶを声に出す → 声の分だけ絵に色が入り、絵が動き出す → 子どもの声を聞きかえし、正しい文で答え合わせ → 星。同じ文は、2回目は「文の始まり」だけ、3回目からは絵だけで言います（だまっていると、始まり→全文の順にヒントが出ます）。</p>
+    <p>マイクの音は「いま話しているか」の判定と、その場での聞きかえしだけに使います。録音は保存も送信もしません。うまく反応しないときは、丸いマイクのボタンを長押ししながら話しても色がぬれます。</p>
+    <p>英語音声：Kokoro-82M（Apache-2.0）で生成。</p>
+    <div class="row"><button data-act="close">とじる</button></div>
+  </div>
+</div>
+
+<script src="audio/meta.js"></script>
+<script src="js/art.js"></script>
+<script src="js/data.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/mic.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
