@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#cfc8bb">
+<title>🥫</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #cfc8bb; }
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  #c { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; touch-action: none; outline: none; }
+  /* 周辺をほんのり暗く（レンズの感じ） */
+  #vig { position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 58%, rgba(40,25,10,0.28) 100%); }
+  /* 読みこみ中：缶がころころ */
+  #load { position: fixed; left: 50%; top: 50%; width: 46px; height: 64px; margin: -32px 0 0 -23px; border-radius: 8px 8px 6px 6px;
+    background: linear-gradient(90deg, #9aa1a8, #eef0f2 35%, #c4c9ce 60%, #8e959c);
+    box-shadow: inset 0 9px 0 -4px #d8dbdf, inset 0 -8px 0 -4px #b8bdc2; animation: wob 1.1s ease-in-out infinite; transition: opacity .6s; }
+  #load::after { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 26px; background: #e2523c; opacity: .9; }
+  @keyframes wob { 0%,100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+  body.ready #load { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="vig"></div>
+<div id="load"></div>
+<script src="game.js"></script>
+</body>
+</html>
