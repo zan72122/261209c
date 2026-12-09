@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>c01 art preview</title>
+<link rel="stylesheet" href="../css/art.css">
+<style>body{margin:0;background:#eee;font:12px sans-serif} .cell{display:inline-block;margin:4px;background:#fff;text-align:center} svg{display:block}</style>
+</head><body>
+<div id="out"></div>
+<script src="../js/art.js"></script>
+<script>
+const A = window.ART, out = document.getElementById('out');
+const mode = new URLSearchParams(location.search).get('m') || 'items';
+function cell(label, inner, w, h, vb) {
+  return `<div class="cell"><svg width="${w}" height="${h}" viewBox="${vb || '0 0 200 200'}">${inner}</svg>${label}</div>`;
+}
+let html = '';
+if (mode === 'items') {
+  for (const id in A.items) {
+    const a = A.items[id]();
+    html += cell(id + ' line', `<g class="lineart">${a}</g>`, 160, 160);
+    html += cell(id + ' color', `<g class="colorart alive">${a}</g>`, 160, 160);
+  }
+  for (const id in A.badges) html += cell('badge ' + id, `<circle cx="100" cy="100" r="96" fill="#fff4d6" stroke="#3f2d2a" stroke-width="5"/><g class="colorart">${A.badges[id]()}</g>`, 120, 120);
+  html += cell('bird', `<g class="colorart">${A.bird()}</g>`, 200, 200, '-20 -10 240 220');
+  for (const id in A.icons) html += cell(id, `<g class="colorart">${A.icons[id]()}</g>`, 80, 80, '0 0 100 100');
+} else {
+  for (const id in A.scenes) {
+    const s = A.scenes[id]();
+    html += cell(id + ' line', `<g class="bgline">${s}</g>`, 576, 400, '0 0 1440 1000');
+    html += cell(id + ' color', `<g class="colorart">${s}</g>`, 576, 400, '0 0 1440 1000');
+  }
+}
+out.innerHTML = html;
+</script></body></html>
