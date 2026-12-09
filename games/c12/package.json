@@ -1,0 +1,14 @@
+{
+  "name": "c12-can-towers",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ゆらゆら缶タワーの連鎖",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=iife --minify --target=es2019 --outfile=game.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "three": "0.187.0",
+    "@dimforge/rapier3d-compat": "0.21.0"
+  }
+}
