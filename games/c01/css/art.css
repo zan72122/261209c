@@ -1,0 +1,114 @@
+/* c01 — picture styles: outlines, coloring-book copy, and the "alive" animations */
+.o  { stroke: #3f2d2a; stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
+.th { stroke: #3f2d2a; stroke-width: 3;   stroke-linejoin: round; stroke-linecap: round; }
+.n  { stroke: none; }
+.lo { fill: none; stroke: #3f2d2a; stroke-linecap: round; stroke-linejoin: round; }
+.li { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.lineart  { --k: #ffffff; }
+.bgline   { --k: #fffdf6; }
+.colorart { --k: initial; }
+.lineart .eo, .bgline .eo { display: none; }
+.colorart .ec { display: none; }
+
+svg g:not([transform]) { transform-box: fill-box; }
+
+/* ---------- alive animations (only once a picture has been coloured) */
+.alive .blink { animation: aBlink 3.6s infinite; transform-origin: 50% 50%; }
+@keyframes aBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+
+.alive .an-float  { animation: aFloat 2.6s ease-in-out infinite; }
+@keyframes aFloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+.alive .an-hop    { animation: aHop 1.5s ease-in-out infinite; }
+@keyframes aHop { 0%, 62%, 100% { transform: translateY(0) scale(1, 1); } 14% { transform: translateY(0) scale(1.08, .9); }
+  34% { transform: translateY(-28px) scale(.95, 1.06); } 54% { transform: translateY(0) scale(1.07, .93); } }
+.alive .an-drive  { animation: aDrive 1.6s ease-in-out infinite; }
+@keyframes aDrive { 0%, 100% { transform: translate(-8px, 0); } 25% { transform: translate(0, -4px); } 50% { transform: translate(8px, 0); } 75% { transform: translate(0, -4px); } }
+.alive .pa-wheel  { animation: aSpin .9s linear infinite; }
+@keyframes aSpin { to { transform: rotate(360deg); } }
+.alive .an-sway   { animation: aSway 2.4s ease-in-out infinite; }
+@keyframes aSway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.alive .pa-petals { animation: aSpin 9s linear infinite; }
+.alive .an-breathe { animation: aBreathe 2.6s ease-in-out infinite; }
+@keyframes aBreathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, .97); } }
+.alive .pa-wag     { animation: aWag .9s ease-in-out infinite alternate; }
+.alive .pa-wagfast { animation: aWag .22s ease-in-out infinite alternate; }
+@keyframes aWag { from { transform: rotate(-12deg); } to { transform: rotate(16deg); } }
+.alive .pa-head   { animation: aTilt 3.2s ease-in-out infinite; }
+@keyframes aTilt { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.alive .pa-ear    { animation: aEar 1.4s ease-in-out infinite; }
+@keyframes aEar { 0%, 70%, 100% { transform: rotate(0); } 80% { transform: rotate(-10deg); } 90% { transform: rotate(8deg); } }
+.alive .pa-ears   { animation: aEar 1.8s ease-in-out infinite; }
+.alive .an-wiggle { animation: aWiggle 1.4s ease-in-out infinite; }
+@keyframes aWiggle { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.alive .pa-curl   { animation: aSpin 1.2s linear infinite; }
+.alive .pa-snout  { animation: aSnout .8s ease-in-out infinite; }
+@keyframes aSnout { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.08); } }
+.alive .pa-bounce1 { animation: aHop 1.3s ease-in-out infinite; }
+.alive .pa-bounce2 { animation: aHop 1.3s ease-in-out .65s infinite; }
+.alive .pa-roll1 { animation: aSway 1.4s ease-in-out infinite; }
+.alive .pa-roll2 { animation: aSway 1.4s ease-in-out .5s infinite; }
+.alive .pa-roll3 { animation: aHop 1.6s ease-in-out infinite; }
+.alive .an-wobble { animation: aWobble 1.8s ease-in-out infinite; }
+@keyframes aWobble { 0%, 100% { transform: rotate(-4deg) scale(1, 1); } 50% { transform: rotate(4deg) scale(1.03, .97); } }
+.alive .pa-cherry { animation: aCherry .9s ease-in-out infinite; }
+@keyframes aCherry { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } }
+.alive .an-swim   { animation: aSwim 2.2s ease-in-out infinite; }
+@keyframes aSwim { 0%, 100% { transform: translate(-10px, 0) rotate(-3deg); } 50% { transform: translate(10px, -6px) rotate(3deg); } }
+.alive .pa-tail   { animation: aWag .35s ease-in-out infinite alternate; }
+.alive .bub       { animation: aBub 2s ease-in infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.alive .bub.b2    { animation-delay: 1s; }
+@keyframes aBub { 0% { transform: translateY(20px) scale(.4); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-30px) scale(1); opacity: 0; } }
+.alive .an-scuttle { animation: aScuttle 1.2s ease-in-out infinite; }
+@keyframes aScuttle { 0%, 100% { transform: translateX(-12px); } 50% { transform: translateX(12px); } }
+.alive .pa-clawL { animation: aClawL .5s ease-in-out infinite alternate; }
+.alive .pa-clawR { animation: aClawR .5s ease-in-out infinite alternate; }
+@keyframes aClawL { from { transform: rotate(0); } to { transform: rotate(-14deg); } }
+@keyframes aClawR { from { transform: rotate(0); } to { transform: rotate(14deg); } }
+.alive .pa-spout  { animation: aSpout 1.4s ease-in-out infinite; }
+@keyframes aSpout { 0%, 100% { transform: scale(.6, .4); opacity: .4; } 50% { transform: scale(1.1, 1.2); opacity: 1; } }
+.alive .pa-tailUp { animation: aWag 1s ease-in-out infinite alternate; }
+.alive .an-paddle { animation: aFloat 3s ease-in-out infinite; }
+.alive .pa-flipF  { animation: aFlip .8s ease-in-out infinite alternate; }
+.alive .pa-flipB  { animation: aFlip .8s ease-in-out .4s infinite alternate; }
+@keyframes aFlip { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+.alive .an-jump   { animation: aJump 1.1s cubic-bezier(.3, 0, .4, 1) infinite; }
+@keyframes aJump { 0%, 100% { transform: translateY(0) scale(1.04, .96); } 45% { transform: translateY(-40px) scale(.97, 1.04); } 60% { transform: translateY(-38px); } }
+.alive .an-run    { animation: aRun .5s ease-in-out infinite; }
+@keyframes aRun { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.alive .an-run .pa-legL { animation: aLeg .5s ease-in-out infinite alternate; }
+.alive .an-run .pa-legR { animation: aLeg .5s ease-in-out infinite alternate-reverse; }
+.alive .an-run .pa-armL { animation: aLeg .5s ease-in-out infinite alternate-reverse; }
+.alive .an-run .pa-armR { animation: aLeg .5s ease-in-out infinite alternate; }
+@keyframes aLeg { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+.alive .an-dance  { animation: aDance 1.2s ease-in-out infinite; }
+@keyframes aDance { 0%, 100% { transform: rotate(-8deg) translateY(0); } 25% { transform: rotate(0) translateY(-10px); } 50% { transform: rotate(8deg) translateY(0); } 75% { transform: rotate(0) translateY(-10px); } }
+.alive .an-dance .pa-armR, .alive .an-sing .pa-armL { animation: aWave .6s ease-in-out infinite alternate; }
+@keyframes aWave { from { transform: rotate(-12deg); } to { transform: rotate(10deg); } }
+.alive .note      { animation: aNote 2s ease-out infinite; }
+.alive .note.n2   { animation-delay: .7s; }
+.alive .note.n3   { animation-delay: 1.3s; }
+@keyframes aNote { 0% { transform: translate(0, 10px) scale(.6); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(10px, -30px) scale(1.1) rotate(12deg); opacity: 0; } }
+.alive .an-sing   { animation: aTilt 1.2s ease-in-out infinite; }
+.alive .spk       { animation: aSpk 1.2s ease-in-out infinite; }
+.alive .spk.s2    { animation-delay: .4s; }
+.alive .spk.s3    { animation-delay: .8s; }
+@keyframes aSpk { 0%, 100% { transform: scale(.6) rotate(0); } 50% { transform: scale(1.2) rotate(30deg); } }
+.alive .an-rumble { animation: aRumble .5s ease-in-out infinite; }
+@keyframes aRumble { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px) rotate(-1deg); } 75% { transform: translateX(3px) rotate(1deg); } }
+.alive .pa-think  { animation: aCherry 1.6s ease-in-out infinite; }
+.alive .pa-rumble { animation: aSpk .6s ease-in-out infinite; }
+.alive .an-nod    { animation: aNod 2.6s ease-in-out infinite; }
+@keyframes aNod { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(6deg) translateY(4px); } }
+.alive .zz        { animation: aZz 2.4s ease-in-out infinite; }
+@keyframes aZz { 0% { transform: translate(-6px, 8px) scale(.8); opacity: .2; } 50% { opacity: 1; } 100% { transform: translate(8px, -12px) scale(1.1); opacity: .2; } }
+.alive .an-shiver { animation: aShiver .14s linear infinite; }
+@keyframes aShiver { 0%, 100% { transform: translateX(-2px); } 50% { transform: translateX(2px); } }
+.alive .flake     { animation: aFlake 2.4s linear infinite; }
+.alive .flake.f1  { animation-delay: .6s; }
+.alive .flake.f2  { animation-delay: 1.2s; }
+.alive .flake.f3  { animation-delay: 1.8s; }
+@keyframes aFlake { 0% { transform: translateY(-10px) rotate(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(26px) rotate(180deg); opacity: 0; } }
+.alive .pa-flap   { animation: aWag .3s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) { .alive * { animation-duration: 6s !important; } }
